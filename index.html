@@ -277,11 +277,10 @@
     function spawnPetal(el, staggerY) {
       return {
         el,
-        x:        randomBetween(0, window.innerWidth),   // px from left
+        x:        randomBetween(0, window.innerWidth),   // base x, fixed per petal
         y:        staggerY !== undefined ? staggerY : randomBetween(-200, -10),
         speed:    randomBetween(0.6, 1.6),               // px per frame downward
-        drift:    randomBetween(-0.4, 0.4),              // horizontal drift per frame
-        swayAmp:  randomBetween(30, 80),                 // sway width in px
+        swayAmp:  randomBetween(40, 90),                 // sway width in px
         swayFreq: randomBetween(0.008, 0.018),           // sway frequency
         swayOff:  randomBetween(0, Math.PI * 2),         // phase offset
         rot:      randomBetween(0, 360),
@@ -311,9 +310,8 @@
         p.y   += p.speed;
         p.rot += p.rotSpeed;
 
-        // Smooth sinusoidal horizontal sway
-        const sway = Math.sin(p.frame * p.swayFreq + p.swayOff) * p.swayAmp;
-        const cx   = p.x + sway + p.drift * p.frame;
+        // Smooth sinusoidal horizontal sway around the petal's fixed x
+        const cx = p.x + Math.sin(p.frame * p.swayFreq + p.swayOff) * p.swayAmp;
 
         // Fade in near top, fade out near bottom
         let alpha = p.opacity;
